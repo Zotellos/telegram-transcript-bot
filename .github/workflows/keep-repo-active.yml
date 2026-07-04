@@ -1,0 +1,31 @@
+name: Keep Repository Active (Prevent 60-day pause)
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keep-active:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure Git user
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+
+      - name: Create empty commit
+        run: |
+          git commit --allow-empty -m "chore: keep repository active to prevent workflow pause"
+
+      - name: Push commit
+        run: |
+          git push origin main
